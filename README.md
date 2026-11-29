@@ -42,7 +42,7 @@ O objetivo, no começo, é pequeno: **passar a noite**. Atrás de Alex fica a ba
 
 Os primeiros infectados chegam devagar, arrastando os pés, em pequenos grupos. São os **andarilhos**: lentos, fracos e persistentes. Alex só tem uma pistola de 12 balas e precisa aprender o ritmo da rua, que é atirar, pular e recarregar na hora certa.
 
-Nessas ondas Alex encontra seus primeiros recursos. Ao fim da **onda 3**, entre os restos deixados por outros sobreviventes, está uma **espingarda**. Alex pode pegá-la e deixar a pistola de reserva, ou ficar com a arma que já conhece.
+Nessas ondas Alex encontra seus primeiros recursos. Ao fim da **onda 3**, entre os restos deixados por outros sobreviventes, está uma **espingarda**. Ela vai direto para o arsenal, e Alex pode alternar entre as armas a qualquer momento.
 
 ### Ato II: A noite aperta (ondas 4 a 9)
 
@@ -50,13 +50,15 @@ A tensão cresce. Chegam os **corredores**, que atravessam a rua em segundos e n
 
 Os infectados também começam a mudar. Um zumbi menor, envolto num **gás verde**, aprende a **pular na cabeça** de quem estiver por perto e fica ali, agarrado e rindo, enquanto Alex cambaleia sem saber para que lado anda. Outro, de **pescoço esticado e garganta inchada**, para à distância, **tosse** e **cospe ácido** exatamente onde Alex está, deixando uma poça de veneno no asfalto.
 
-Na **onda 6**, uma **metralhadora** surge, e junto com ela uma escolha de estilo de jogo. O que Alex veste, carrega e aprende a cada onda forma a sua própria build, porque cada partida é diferente.
+Na **onda 6**, uma **metralhadora** surge. De vez em quando Alex também encontra peças numa viatura abandonada e escolhe qual arma quer melhorar: mira laser, silenciador ou carregador estendido. O que Alex veste, carrega e aprende a cada onda forma a sua própria build, porque cada partida é diferente.
 
 A **onda 9** é a última antes do silêncio. A chuva aperta, o vento muda e o chão começa a tremer.
 
 ### Ato III: O Devorador (onda 10)
 
 Algo muito maior que os outros sai da escuridão. **O Devorador** é uma massa de carne, espinhos e ossos, que ruge, esmaga o chão com um golpe e manda uma onda de choque pela rua, que Alex só evita pulando. Ele chama a horda com o próprio rugido e, quando ferido, passa a **cuspir ácido**.
+
+A cada poucos segundos ele também **cospe veneno** exatamente onde Alex está, deixando uma poça que queima por alguns instantes.
 
 Derrubar o Devorador não é só vencer um inimigo. É sobreviver a uma noite que parecia que não ia acabar.
 
@@ -87,6 +89,8 @@ Se Alex decide **ficar**, tudo muda. Um relâmpago corta o céu e uma frase manc
 
 Não é uma ameaça, é um aviso. A partir daí a cidade fica diferente. O céu avermelha, os postes de luz piscam e falham, os alarmes dos carros disparam e ecoam pela rua, e a lanterna presa à arma de Alex começa a falhar em momentos aleatórios, deixando-o às cegas por alguns segundos. A música sombria nunca mais para, e o coração acelera conforme a vida diminui.
 
+Logo na primeira onda depois da escolha, a **barricada da esquerda desaba**. A rua que protegia as costas de Alex agora está aberta, e os zumbis passam a chegar **pela direita, pela esquerda ou pelos dois lados ao mesmo tempo** (quando vêm dos dois lados, chegam em número menor). Setas vermelhas nas bordas da tela avisam de onde vem a próxima onda.
+
 As ondas seguintes são mais numerosas e mais duras, e entre os tanques surge um que **arremessa pedras**, que rolam pela rua e só podem ser evitadas com um pulo. Não existe mais final feliz, só a pergunta de **até onde Alex consegue ir** antes de a escuridão levá-lo.
 
 ### Ato IV: A Chorona (onda 16)
@@ -111,7 +115,7 @@ Na onda 16 a rua fica em silêncio, e no meio do silêncio alguém **chora**. En
 | **Tanque lançador** | depois da onda 10 | A cada 5 tanques, um arremessa pedras que rolam pelo chão e exigem um pulo. |
 | **Pulador** | a partir da onda 3 | Frágil, envolto num gás verde. Pula na cabeça do jogador e fica preso nela, rindo; enquanto isso os comandos de andar ficam **invertidos**. Para soltar, aperte **Espaço** várias vezes. |
 | **Cuspidor** | a partir da onda 5 | Pescoço comprido. Tosse e cospe ácido onde o jogador está, deixando uma **poça de veneno por 15 s** que causa metade do dano de uma mordida. |
-| **O Devorador** (chefe) | onda 10 | Golpe no chão com onda de choque, rugido que chama zumbis e cuspe de ácido quando ferido. |
+| **O Devorador** (chefe) | onda 10 | Golpe no chão com onda de choque, rugido que chama zumbis, cuspe de ácido quando ferido e, a cada 5 s, uma poça de veneno onde o jogador está (dura 3 s). |
 | **A Chorona** (chefe) | onda 16 | Chora encolhida; se provocada, grita (dano em área) e avança pela rua. É preciso pular por cima dela. |
 
 <table><tr>
@@ -128,7 +132,7 @@ Na onda 16 a rua fica em silêncio, e no meio do silêncio alguém **chora**. En
 ### Ondas
 - **Ondas 1 a 9:** hordas crescentes, com zumbis mais fortes a cada onda.
 - **Onda 10:** o chefe.
-- **Ondas 11 em diante:** só existe se você escolher continuar. Fica mais escuro, mais numeroso e sem previsão de fim.
+- **Ondas 11 em diante:** só existe se você escolher continuar. Fica mais escuro, mais numeroso e sem previsão de fim. A barricada da esquerda cai e os zumbis passam a vir dos dois lados.
 - **Onda 16:** a segunda chefe, A Chorona.
 
 ### Vida
@@ -147,11 +151,23 @@ O jogo tem recarga, e cada arma tem seu pente e seu tempo de recarga.
 | **Espingarda** | onda 3 | 6 | 7 projéteis por tiro, devastadora de perto. |
 | **Metralhadora** | onda 6 | 25 | Rajada veloz, com mira laser vermelha. |
 
-Ao desbloquear uma arma nova, **você escolhe se troca ou não**.
+As armas novas entram no arsenal automaticamente nas ondas 3 e 6 (troque com `1`, `2` e `3`).
+
+#### Melhorar arma
+
+Ao fim de cada onda há **25% de chance** de aparecer a tela **Melhorar arma**. Você escolhe uma das suas armas e ela ganha, ao acaso, uma peça que ainda não tem:
+
+| Peça | Efeito |
+|---|---|
+| Mira laser | Laser vermelho e tiros 40% mais precisos (a metralhadora já vem com laser) |
+| Silenciador | Atira 10% mais rápido, com tiro mais baixo e menos clarão |
+| Carregador estendido | Pistola +10, espingarda +3, metralhadora +15 |
+
+Quando a arma escolhida já tem todas as peças, você decide entre **+10% de taxa de disparo** ou **+0,2 de dano** para ela.
 
 ### Melhorias
 
-Ao fim de cada onda você escolhe **1 entre 3 melhorias**, sorteadas entre as disponíveis. Cada uma tem um limite de vezes que pode ser pega, para ninguém ficar invencível.
+Ao fim de cada onda você escolhe **1 entre 3 melhorias**, sorteadas entre as disponíveis, e clica em **Confirmar** (ou aperta `Enter`). Cada uma tem um limite de vezes que pode ser pega, para ninguém ficar invencível.
 
 | Melhoria | Efeito | Máx. |
 |---|---|---|
@@ -160,33 +176,35 @@ Ao fim de cada onda você escolhe **1 entre 3 melhorias**, sorteadas entre as di
 | Pente Estendido | +2 munições em todos os pentes | 5 |
 | Recarga Rápida | recarrega 22% mais rápido | 3 |
 | Balas Perfurantes | o tiro atravessa +1 zumbi | 3 |
-| Colete Reforçado | +1 de vida máxima e cura total | 3 |
+| Colete Reforçado | +20% de vida máxima e recupera 100% da vida (no Normal) | 3 |
 | Botas de Corrida | +8% de velocidade | 4 |
 | Adrenalina | +0,4 s de invulnerabilidade ao ser ferido | 3 |
-| Sede de Sangue | a cada 12 abates (ou 8 no nível 2) recupera 1 de vida | 2 |
-| Kit de Emergência | cura total | sem limite |
+| Sede de Sangue | a cada 12 abates (ou 8 no nível 2) recupera 20% da vida (no Normal) | 2 |
+| Kit de Emergência | recupera 100% da vida | sem limite |
+| **Bala Dupla** (rara) | cada disparo vale por 2, sem gastar munição extra. Só depois da onda 10, com 10% de chance | 1 |
 
 ### Dificuldades
 
 | Nível | Vida | Zumbis | Chefes | Cura entre ondas |
 |---|---|---|---|---|
-| **Fácil** | 6 | normais | ×1,1 de vida | 1 ponto |
-| **Normal** | 5 | +30% de vida e de quantidade | ×1,6 de vida | 1 ponto |
-| **Pesadelo** | 4 | +75% de vida, +70% de quantidade, mais rápidos | ×2,3 de vida | nenhuma |
+| **Fácil** | 120% | normais | ×1,1 de vida | 1 ponto |
+| **Normal** | 100% | +30% de vida e de quantidade | ×1,6 de vida | 1 ponto |
+| **Pesadelo** | 80% | +75% de vida, +70% de quantidade, mais rápidos | ×2,3 de vida | nenhuma |
 
 ### Controles
 
 | Ação | Teclado / Mouse |
 |---|---|
 | Mover | `A` / `D` ou `←` / `→` |
-| Pular | `W`, `↑` ou `Espaço` |
+| Pular | `W`, `↑` ou `Espaço` (um pulo por toque, mais baixo e com pouco controle no ar) |
 | Soltar o pulador da cabeça | `Espaço` várias vezes |
 | Atirar | `J` ou clique (o mouse mira) |
 | Recarregar | `R` |
 | Trocar de arma | `1`, `2`, `3` |
 | Pausa | `P` |
 | Som | `M` |
-| Tela cheia (versão Windows) | `F11` |
+| Tela cheia / modo janela | `F` ou o botão na tela inicial (`F11` também funciona na versão Windows) |
+| Confirmar melhoria | clique em **Confirmar** ou `Enter` |
 
 Há também botões na tela para celular.
 
@@ -253,6 +271,10 @@ Jogável, com loop completo: ondas, armas, recarga, melhorias, dificuldades, doi
 - Nova chefe na onda 16: A Chorona
 - Novos zumbis: Pulador e Cuspidor
 - Visual mais realista: iluminação com normal maps, pós-processamento cinematográfico, fachos de luz e reflexos
+- O Devorador cospe uma poça de veneno a cada 5 segundos
+- Melhorar arma (mira laser, silenciador, carregador estendido) e melhoria rara Bala Dupla
+- Depois da onda 10 a barricada cai e os zumbis vêm dos dois lados
+- Mira na tela no lugar do cursor, opção de tela cheia ou janela, confirmação nas melhorias, pulo mais exigente e mapa limpo ao morrer
 
 **Ideias para o futuro**
 - Arte final em pixel art no lugar da arte procedural

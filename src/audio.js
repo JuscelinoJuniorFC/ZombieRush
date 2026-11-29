@@ -101,7 +101,8 @@ const Aud=(()=>{
   function setIntensity(v){modes.forEach(m=>{if(m.name==='dread')m.level=v})}
   /* ---------- efeitos ---------- */
   const S={
-    shot(w){if(!ctx)return;const t=now();
+    shot(w,sil){if(!ctx)return;const t=now();
+      if(sil){nz(t,.07,{f:900,type:'bandpass',q:1.2,v:w===1?.32:.2,rev:.08});tone(t,.06,{f:160,f2:60,type:'triangle',v:.16});nz(t+.02,.05,{f:4200,type:'highpass',v:.05});return}
       if(w===0){nz(t,.09,{f:2400,type:'bandpass',q:.8,v:.4,rev:.15});tone(t,.1,{f:230,f2:70,type:'triangle',v:.35})}
       else if(w===1){nz(t,.34,{f:3000,f2:300,type:'lowpass',v:.7,rev:.35});tone(t,.28,{f:130,f2:38,type:'sawtooth',v:.5,lp:300});nz(t+.22,.07,{f:1200,type:'bandpass',v:.18})}
       else{nz(t,.07,{f:3200,type:'bandpass',q:.9,v:.3,rev:.12});tone(t,.08,{f:200,f2:80,type:'square',v:.2,lp:900})}},

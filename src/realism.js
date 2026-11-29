@@ -43,7 +43,7 @@ function buildRealism(sc){
     ['zomb0',{g:.7,r:6}],['zomb1',{g:.7,r:6}],['zomb2',{g:.7,r:8}],['zomb3',{g:.7,r:6}],['zomb4',{g:.7,r:6}],
     ['boss',{g:.6,r:12,str:1.6}],['witch',{g:.5,r:6}],
     ['car1',{g:.35,r:10,str:1.4,detail:.5}],['car2',{g:.35,r:10,str:1.4,detail:.5}],
-    ['lamp',{g:.3,r:3}],['lampDead',{g:.3,r:3}],['barricade',{g:.6,r:6,detail:.6}],
+    ['lamp',{g:.3,r:3}],['lampDead',{g:.3,r:3}],['barricade',{g:.6,r:6,detail:.6}],['barricadeB',{g:.3,r:6,detail:.6}],
     ['mid',{g:.35,r:2,bevel:.3,detail:.45,str:1.2}],['street',{g:.4,r:2,bevel:.15,detail:.5,str:1.2}],['far',{g:.2,r:2,bevel:.15,detail:.3,str:.8}]];
   list.forEach(([k,o],i)=>{
     const t=sc.textures.get(k);if(!t||t.key==='__MISSING')return;

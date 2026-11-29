@@ -181,7 +181,17 @@ function drawAcidPool(){
   x.globalCompositeOperation='lighter';blob(x,130,30,90,14,'#9dff4a',.5);x.globalCompositeOperation='source-over';
   x.strokeStyle='rgba(190,255,120,.55)';x.lineWidth=1.5;for(let i=0;i<9;i++){x.beginPath();x.arc(40+R()*180,18+R()*26,2+R()*4,0,TAU);x.stroke()}
   return c}
+function drawBarricadeBroken(src){
+  const c=cv(230,260),x=c.getContext('2d'),R=mk(313);
+  x.save();x.beginPath();x.moveTo(0,260);x.lineTo(0,205);
+  for(let i=0;i<=12;i++){x.lineTo(i*230/12,198-R()*42+(i%2?18:0))}
+  x.lineTo(230,260);x.closePath();x.clip();x.drawImage(src,0,0);x.restore();
+  x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,150,0,260);g.addColorStop(0,'rgba(10,6,4,.75)');g.addColorStop(1,'rgba(10,6,4,.2)');x.fillStyle=g;x.fillRect(0,0,230,260);x.globalCompositeOperation='source-over';
+  for(let i=0;i<9;i++){x.save();x.translate(20+R()*190,226+R()*26);x.rotate((R()-.5)*1.4);rr(x,-26,-4,52+R()*20,8,2,R()<.5?'#5a4632':'#3e3024');x.restore()}
+  for(let i=0;i<6;i++)blob(x,20+R()*190,240+R()*14,10+R()*8,6,'#6e6248',.9);
+  return c}
 function buildAssets2(sc){
+  addTex(sc,'barricadeB',drawBarricadeBroken(sc.textures.get('barricade').getSourceImage()));
   addTex(sc,'clinger',drawClinger());addTex(sc,'acidpool',drawAcidPool());
   drawWitchAtlas(sc);
   [0,1,2].forEach(i=>addTex(sc,'face'+i,drawFace(i)));
