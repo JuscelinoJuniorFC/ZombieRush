@@ -985,7 +985,7 @@ const Aud=(()=>{
 const WEAPONS=[
   {name:'PISTOLA',rate:.30,dmg:1,pellets:1,spread:.025,spd:1700,life:.7,kb:40,auto:true},
   {name:'ESPINGARDA',rate:.78,dmg:1.05,pellets:7,spread:.2,spd:1450,life:.32,kb:55,auto:false},
-  {name:'METRALHADORA',rate:.085,dmg:.62,pellets:1,spread:.07,spd:1900,life:.75,kb:14,auto:true}];
+  {name:'METRALHADORA',rate:.085,dmg:.806,pellets:1,spread:.07,spd:1900,life:.75,kb:14,auto:true}];
 const ZT=[ // 0 andarilho, 1 corredor, 2 brutamontes
   {hp:3,spd:[52,72],sc:.95,dmg:1,pts:10,drop:.07},{hp:2,spd:[120,160],sc:.9,dmg:1,pts:15,drop:.07},{hp:11,spd:[40,50],sc:1.18,dmg:2,pts:40,drop:.3},
   {hp:1.4,spd:[135,165],sc:.95,dmg:0,pts:30,drop:.15},{hp:5,spd:[36,48],sc:1.0,dmg:1,pts:35,drop:.15}];
@@ -1323,7 +1323,7 @@ class Main extends Phaser.Scene{
     const S=this;S.st='play';S.waveActive=false;S.spawnLeft=0;S.darkTarget=.66;
     const im=S.add.sprite(W+260,GY+6,'boss',0).setOrigin(230/BW,440/BH).setScale(-1,1).setDepth(118);S.lit(im);S.addRefl(im,()=>GY+6);
     const sh=S.add.image(im.x,GY+6,'shadow').setDepth(7).setScale(3.4,.7);
-    S.boss={im,sh,x:im.x,y:GY+6,hp:Math.round(170*S.diff.boss),max:Math.round(170*S.diff.boss),st:'enter',t:0,anim:0,roarT:6,spitT:5,pT:5,flash:0,hitSh:0,sw:false};
+    S.boss={im,sh,x:im.x,y:GY+6,hp:Math.round(136*S.diff.boss),max:Math.round(136*S.diff.boss),st:'enter',t:0,anim:0,roarT:6,spitT:5,pT:5,flash:0,hitSh:0,sw:false};
     S.say('CHEFE','algo enorme se aproxima…');Aud.bossTheme();Aud.S.roar();S.shake(.012,900);
   }
   hitBoss(dmg,x,y){
