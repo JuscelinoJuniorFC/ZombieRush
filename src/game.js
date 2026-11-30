@@ -24,7 +24,7 @@ const WUPD={laser:'Mira laser vermelha e tiros 40% mais precisos.',sil:'Atira 10
 const AMMO=[12,6,25],RELT=[1.15,1.9,1.6];
 const DIFF=[
   {n:'FÁCIL',hp:.8,spd:.92,cnt:.85,iv:1.12,boss:.95,start:7,heal:2,drop:1.25,atk:1.15},
-  {n:'NORMAL',hp:1.3,spd:1.1,cnt:1.3,iv:.85,boss:1.6,start:5,heal:1,drop:.8,atk:.8},
+  {n:'NORMAL',hp:1.15,spd:1.05,cnt:1.15,iv:.92,boss:1.35,start:5,heal:1,drop:.95,atk:.88},
   {n:'PESADELO',hp:1.75,spd:1.22,cnt:1.7,iv:.7,boss:2.3,start:4,heal:0,drop:.55,atk:.65}];
 const PX0=150,PX1=1225;
 
@@ -116,7 +116,7 @@ class Main extends Phaser.Scene{
     S.hud.push(S.ammoTxt,S.wTxt,S.wSlots,S.waveTxt,S.scoreTxt,S.bossBar,S.bossTxt,S.muteTxt);S.showHud(false);
     if(S.touch)S.mkTouch();
     S.input.on('pointermove',p=>{if(!S.touch)S.pl.mouseT=S.t});
-    S.input.on('pointerdown',p=>{Aud.unlock();if((S.st==='over'||S.st==='win')&&S.endReady)S.credits(true);else if(S.st==='credits'&&S.crT>.6)S.endCredits()});
+    S.input.on('pointerdown',p=>{Aud.unlock();if(S.st==='credits'&&S.crT>.6)S.endCredits()});
     try{const fx=S.cameras.main.postFX;if(fx&&S.renderer.type===Phaser.WEBGL){
       S.fxBloom=fx.addBloom(0xffffff,1,1,.7,.35,4)}
       S.cameras.main.setPostPipeline(GradeFX);S.grade=S.cameras.main.getPostPipeline(GradeFX);if(Array.isArray(S.grade))S.grade=S.grade[0];}catch(e){console.log('postFX',e.message)}
@@ -264,7 +264,7 @@ class Main extends Phaser.Scene{
     const S=this;S.st='title';S.clearUi();Aud.unlock();S.darkTarget=.6;
     S.showCards('ESCOLHA A DIFICULDADE','Muda a vida inicial, a quantidade e a força dos zumbis e a vida do chefe.',[
       {t:'FÁCIL',d:'Vida 140%. Zumbis mais fracos, mais lentos e em menor número. Mais cura e mais kits médicos.',k:1,accent:0x6fa070,fn:()=>S.startGame(0)},
-      {t:'NORMAL',d:'Vida 100%. Zumbis resistentes e numerosos. Desafio justo.',k:2,accent:0xc89a3a,fn:()=>S.startGame(1)},
+      {t:'NORMAL',d:'Vida 100%. Zumbis um pouco mais fortes e numerosos. Desafio equilibrado.',k:2,accent:0xc89a3a,fn:()=>S.startGame(1)},
       {t:'PESADELO',d:'Vida 80%. Hordas enormes, zumbis rápidos e duros. Sem cura entre ondas.',k:3,accent:0xa02020,fn:()=>S.startGame(2)}]);
     S.backBtn();
   }
@@ -407,8 +407,8 @@ class Main extends Phaser.Scene{
     const b=S.T(W/2,330,'VOCÊ SAIU VIVO.',50,'#d9c9a0',{d:460,font:FONT_SERIF}).setAlpha(0);
     const c=S.T(W/2,420,'Enquanto a cidade queima lá embaixo, você respira de novo.',24,'#b5ad98',{d:460}).setAlpha(0);
     const d=S.T(W/2,500,`Ondas vencidas: 10    ·    Zumbis abatidos: ${S.cnt.kills}    ·    Pontos: ${S.cnt.score}    ·    Tempo: ${mm}:${ss}`,22,'#d8d0bc',{d:460}).setAlpha(0);
-    const nr=S.saveRec(true);S.endReady=false;S.time.delayedCall(1500,()=>{S.endReady=true});S.time.delayedCall(9000,()=>{if(S.st==='win')S.credits(true)});
-    const e=S.T(W/2,600,nr?'NOVO RECORDE!   ·   ENTER para os créditos':'ENTER para os créditos',26,nr?'#f0c060':'#e8d8c0',{d:460}).setAlpha(0);
+    const nr=S.saveRec(true);S.endReady=false;S.time.delayedCall(1500,()=>{S.endReady=true});S.time.delayedCall(8000,()=>{if(S.st==='win')S.credits(true)});
+    const e=S.T(W/2,600,nr?'NOVO RECORDE!':'',30,'#f0c060',{d:460,font:FONT_SERIF}).setAlpha(0);
     S.ui.push(a,b,c,d,e);S.tweens.add({targets:[a],alpha:1,duration:1400});S.tweens.add({targets:[b],alpha:1,duration:1400,delay:900});S.tweens.add({targets:[c,d],alpha:1,duration:1200,delay:2000});
     S.tweens.add({targets:e,alpha:1,duration:900,delay:3200,onComplete:()=>S.tweens.add({targets:e,alpha:.3,duration:900,yoyo:true,repeat:-1})});
   }
@@ -548,8 +548,8 @@ class Main extends Phaser.Scene{
     const a=S.T(W/2,240,'VOCÊ MORREU',100,'#a41c1c',{d:460,font:FONT_SERIF,st:10}).setAlpha(0);
     const b=S.T(W/2,350,'Chegou até a onda '+S.wave+(dk>0?'  —  '+dk+' onda'+(dk>1?'s':'')+' além do chefe':''),28,'#cfc6b2',{d:460}).setAlpha(0);
     const c=S.T(W/2,410,'Zumbis abatidos: '+S.cnt.kills+'    ·    Pontos: '+S.cnt.score,24,'#a49d8a',{d:460}).setAlpha(0);
-    const nr=S.saveRec(false);S.endReady=false;S.time.delayedCall(1500,()=>{S.endReady=true});S.time.delayedCall(7000,()=>{if(S.st==='over')S.credits(true)});
-    const e=S.T(W/2,540,nr?'NOVO RECORDE!   ·   ENTER para os créditos':'ENTER para os créditos',28,nr?'#f0c060':'#e8d8c0',{d:460}).setAlpha(0);
+    const nr=S.saveRec(false);S.endReady=false;S.time.delayedCall(1500,()=>{S.endReady=true});S.time.delayedCall(6000,()=>{if(S.st==='over')S.credits(true)});
+    const e=S.T(W/2,540,nr?'NOVO RECORDE!':'',32,'#f0c060',{d:460,font:FONT_SERIF}).setAlpha(0);
     S.ui.push(blk,a,b,c,e);S.tweens.add({targets:[a,b,c,e],alpha:1,duration:1200,delay:700});
   }
   shoot(){
@@ -580,7 +580,6 @@ class Main extends Phaser.Scene{
       if(jd(K.ENTER)||jd(K.SPACE))S.menuGo(S.menu.i)}
     if(S.st==='title'&&S.cards&&!S.cards.confirm&&jd(K.ESC)){Aud.S.ui();S.title()}
     if(S.st==='records'&&(jd(K.ESC)||jd(K.ENTER))){Aud.S.ui();S.title()}
-    if((S.st==='over'||S.st==='win')&&S.endReady&&(jd(K.ENTER)||jd(K.ESC)))S.credits(true);
     if(S.st==='credits'){S.crT+=delta/1000;S.crC.y=H+40-S.crT*70;
       if(S.crT>.6&&(jd(K.ENTER)||jd(K.ESC)||jd(K.SPACE)))S.endCredits();
       else if(S.crC.y<-S.crH-40)S.endCredits()}

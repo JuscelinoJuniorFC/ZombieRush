@@ -192,7 +192,7 @@ Ao fim de cada onda você escolhe **1 entre 3 melhorias**, sorteadas entre as di
 | Nível | Vida | Zumbis | Chefes | Cura entre ondas |
 |---|---|---|---|---|
 | **Fácil** | 140% | 20% menos vida, mais lentos, 15% menos zumbis e ataques mais espaçados | ×0,95 de vida | 2 pontos e mais kits médicos |
-| **Normal** | 100% | +30% de vida e de quantidade | ×1,6 de vida | 1 ponto |
+| **Normal** | 100% | +15% de vida e de quantidade, um pouco mais rápidos | ×1,35 de vida | 1 ponto |
 | **Pesadelo** | 80% | +75% de vida, +70% de quantidade, mais rápidos | ×2,3 de vida | nenhuma |
 
 ### Menu, recordes e créditos
@@ -200,7 +200,7 @@ Ao fim de cada onda você escolhe **1 entre 3 melhorias**, sorteadas entre as di
 O jogo abre num **menu principal** com **Novo jogo**, **Recordes**, **Créditos** e **Sair** (use o mouse ou `↑`/`↓` e `Enter`).
 
 - **Recordes:** as 10 melhores partidas ficam salvas no computador, com pontos, onda alcançada, abates, dificuldade e se o jogador escapou ou morreu.
-- **Fim da partida:** ao morrer ou escapar de helicóptero, aparece o resumo da partida (com aviso de novo recorde), depois sobem os **créditos** e o jogo volta ao menu.
+- **Fim da partida:** ao morrer ou escapar de helicóptero, aparece o resumo da partida (com aviso de novo recorde) e, depois de alguns segundos, os **créditos** sobem automaticamente e o jogo volta ao menu.
 - **Sair:** fecha o jogo na versão para Windows; no navegador, basta fechar a aba.
 
 ### Controles
@@ -289,7 +289,7 @@ Jogável, com loop completo: ondas, armas, recarga, melhorias, dificuldades, doi
 - Mira na tela no lugar do cursor, tela cheia ou janela no F11, confirmação nas melhorias, pulo mais exigente e mapa limpo ao morrer
 - Headshot com 1,5x de dano
 - Menu principal com novo jogo, recordes, créditos e sair; créditos no fim da partida
-- Modo Fácil mais acessível
+- Modos Fácil e Normal mais acessíveis
 
 **Ideias para o futuro**
 - Arte final em pixel art no lugar da arte procedural
