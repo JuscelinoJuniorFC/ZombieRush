@@ -143,7 +143,7 @@ A vida aparece num painel no estilo dos **Resident Evil clássicos**: o rosto de
 
 ### Armas
 
-O jogo tem recarga, e cada arma tem seu pente e seu tempo de recarga.
+O jogo tem recarga, e cada arma tem seu pente e seu tempo de recarga. Tiros na cabeça (**headshot**) causam **1,5x de dano** e têm um som curto de confirmação.
 
 | Arma | Quando desbloqueia | Pente | Característica |
 |---|---|---|---|
@@ -198,12 +198,12 @@ Ao fim de cada onda você escolhe **1 entre 3 melhorias**, sorteadas entre as di
 | Mover | `A` / `D` ou `←` / `→` |
 | Pular | `W`, `↑` ou `Espaço` (um pulo por toque, mais baixo e com pouco controle no ar) |
 | Soltar o pulador da cabeça | `Espaço` várias vezes |
-| Atirar | `J` ou clique (o mouse mira) |
+| Atirar | `J` ou clique (o mouse mira; a mira some quando a arma tem laser) |
 | Recarregar | `R` |
 | Trocar de arma | `1`, `2`, `3` |
 | Pausa | `P` |
 | Som | `M` |
-| Tela cheia / modo janela | `F` ou o botão na tela inicial (`F11` também funciona na versão Windows) |
+| Tela cheia / modo janela | `F11` |
 | Confirmar melhoria | clique em **Confirmar** ou `Enter` |
 
 Há também botões na tela para celular.
@@ -274,7 +274,7 @@ Jogável, com loop completo: ondas, armas, recarga, melhorias, dificuldades, doi
 - O Devorador cospe uma poça de veneno a cada 5 segundos
 - Melhorar arma (mira laser, silenciador, carregador estendido) e melhoria rara Bala Dupla
 - Depois da onda 10 a barricada cai e os zumbis vêm dos dois lados
-- Mira na tela no lugar do cursor, opção de tela cheia ou janela, confirmação nas melhorias, pulo mais exigente e mapa limpo ao morrer
+- Mira na tela no lugar do cursor, tela cheia ou janela no F11, confirmação nas melhorias, pulo mais exigente e mapa limpo ao morrer
 
 **Ideias para o futuro**
 - Arte final em pixel art no lugar da arte procedural

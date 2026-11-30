@@ -116,7 +116,7 @@ class Main extends Phaser.Scene{
     S.hud.push(S.ammoTxt,S.wTxt,S.wSlots,S.waveTxt,S.scoreTxt,S.bossBar,S.bossTxt,S.muteTxt);S.showHud(false);
     if(S.touch)S.mkTouch();
     S.input.on('pointermove',p=>{if(!S.touch)S.pl.mouseT=S.t});
-    S.input.on('pointerdown',p=>{Aud.unlock();if(!S.fsTried){S.fsTried=true;let f=null;try{f=localStorage.getItem('zr_fs')}catch(e){}if(f==='1'&&!S.scale.isFullscreen){try{S.scale.startFullscreen()}catch(e){}}}if(S.st==='title'&&!S.cards)S.chooseDiff()});
+    S.input.on('pointerdown',p=>{Aud.unlock();if(S.st==='title'&&!S.cards)S.chooseDiff()});
     try{const fx=S.cameras.main.postFX;if(fx&&S.renderer.type===Phaser.WEBGL){
       S.fxBloom=fx.addBloom(0xffffff,1,1,.7,.35,4)}
       S.cameras.main.setPostPipeline(GradeFX);S.grade=S.cameras.main.getPostPipeline(GradeFX);if(Array.isArray(S.grade))S.grade=S.grade[0];}catch(e){console.log('postFX',e.message)}
@@ -134,6 +134,7 @@ class Main extends Phaser.Scene{
     S.title();
     window.ZR=S;window.ready=true;
   }
+  headFx(x,y){const S=this;if(S.t-(S.hsT||-9)>.07){S.hsT=S.t;Aud.S.head()}S.fx('dot',x,y,{n:5,spd:[60,220],ang:[-3.1,0],life:.25,sc:[.25,.45],a:1,add:true,tint:0xfff0c0,d:215})}
   pct(){return Math.round(100/this.diff.start)}
   toggleFS(){const S=this;try{if(S.scale.isFullscreen){S.scale.stopFullscreen();localStorage.setItem('zr_fs','0')}else{S.scale.startFullscreen();localStorage.setItem('zr_fs','1')}}catch(e){}S.time.delayedCall(150,()=>S.updFsLbl())}
   updFsLbl(){const S=this;if(S.fsLbl&&S.fsLbl.active)S.fsLbl.setText('[F]  '+(S.scale.isFullscreen?'TELA CHEIA':'MODO JANELA')+'  ⇄')}
@@ -198,10 +199,7 @@ class Main extends Phaser.Scene{
     S.tStart=S.T(W/2,470,S.touch?'TOQUE PARA COMEÇAR':'CLIQUE OU APERTE ENTER PARA COMEÇAR',30,'#e8d8c0',{d:450,font:FONT_SERIF});S.ui.push(S.tStart);
     S.tweens.add({targets:S.tStart,alpha:.25,duration:900,yoyo:true,repeat:-1});
     S.ui.push(S.T(W/2,585,'A/D ou ←/→ mover   ·   W / ↑ / ESPAÇO pular   ·   J ou clique atirar (mouse mira)   ·   R recarregar   ·   1 2 3 trocar arma',17,'#8c8678',{d:450}));
-    S.ui.push(S.T(W/2,615,'P pausa   ·   M som   ·   F tela cheia / janela',17,'#8c8678',{d:450}));
-    S.fsLbl=S.T(W-30,32,'',20,'#d8cfb8',{d:452,o:[1,.5]}).setInteractive();S.ui.push(S.fsLbl);S.updFsLbl();
-    S.fsLbl.on('pointerover',()=>S.fsLbl.setColor('#ffffff'));S.fsLbl.on('pointerout',()=>S.fsLbl.setColor('#d8cfb8'));
-    S.fsLbl.on('pointerdown',(pt,lx,ly,ev)=>{if(ev&&ev.stopPropagation)ev.stopPropagation();S.toggleFS()});
+    S.ui.push(S.T(W/2,615,'P pausa   ·   M som   ·   F11 tela cheia / janela',17,'#8c8678',{d:450}));
     S.darkTarget=.55;
   }
   clearUi(){this.ui.forEach(u=>{try{u.destroy()}catch(e){}});this.ui=[];this.cards=null}
@@ -519,8 +517,8 @@ class Main extends Phaser.Scene{
     if(S.cards){
       if(S.cards.ready){const cc=S.cards;cc.cards.forEach((c,i)=>{const k=String(c.k||(i+1)),code=({1:K.ONE,2:K.TWO,3:K.THREE,E:K.E,C:K.C})[k];if(code&&jd(code))S.pickCard(i)});if(cc.confirm&&S.cards===cc&&jd(K.ENTER))S.confirmCard()}
     }
-    if(['play','bossdeath','inter','pick','decision','msg','escape','dying'].includes(S.st)&&jd(K.P)){S.paused=!S.paused;if(S.paused){S.say('PAUSADO','P continuar   ·   F tela cheia / janela')}else S.say('','');S.tweens[S.paused?'pauseAll':'resumeAll']()}
-    if(!S.touch){const pt=S.input.activePointer,p=S.pl,play=S.st==='play'||S.st==='bossdeath';S.xh.setPosition(pt.x,pt.y).setScale(play&&!S.paused?(.78+p.kick*.35+(p.rel>0?.2:0)):.55).setTint(play&&p.rel>0?0xffc060:0xffffff)}
+    if(['play','bossdeath','inter','pick','decision','msg','escape','dying'].includes(S.st)&&jd(K.P)){S.paused=!S.paused;if(S.paused){S.say('PAUSADO','P continuar   ·   F11 tela cheia / janela')}else S.say('','');S.tweens[S.paused?'pauseAll':'resumeAll']()}
+    if(!S.touch){const pt=S.input.activePointer,p=S.pl,play=S.st==='play'||S.st==='bossdeath';S.xh.setVisible(!(play&&!S.paused&&!p.dead&&(p.w===2||p.wu[p.w].laser))).setPosition(pt.x,pt.y).setScale(play&&!S.paused?(.78+p.kick*.35+(p.rel>0?.2:0)):.55).setTint(play&&p.rel>0?0xffc060:0xffffff)}
     if(S.paused)return;
     dt*=S.slow;S.gameT+=(S.st==='play'||S.st==='inter'||S.st==='pick')?dt:0;
     S.updPlayer(dt);S.updZ(dt);S.updBoss(dt);S.updWitch(dt);S.updBullets(dt);S.updRocks(dt);S.updAcid(dt);S.updClg(dt);S.updPickups(dt);S.updFx(dt);S.updWorld(dt);S.updHud(dt);S.updHeli(dt);
@@ -822,10 +820,10 @@ class Main extends Phaser.Scene{
         b.x+=b.vx*dt/steps;b.y+=b.vy*dt/steps;
         for(const z of S.zs){if(z.dead||b.hit.has(z))continue;const hw=30*z.sc;
           if(b.x>z.x-hw&&b.x<z.x+hw&&b.y>z.y-(z.type===4?196:158)*z.sc&&b.y<z.y){
-            const head=b.y<z.y-(z.type===4?160:122)*z.sc;z.hp-=b.dmg*(head?1.7:1);z.flash=.06;z.im.setTintFill(0xffffff);z.kb+=Math.sign(b.vx)*b.kb*7*(z.type===2?.4:1);
+            const head=b.y<z.y-(z.type===4?160:122)*z.sc;z.hp-=b.dmg*(head?1.5:1);if(head)S.headFx(b.x,b.y);z.flash=.06;z.im.setTintFill(0xffffff);z.kb+=Math.sign(b.vx)*b.kb*7*(z.type===2?.4:1);
             S.blood(b.x,b.y,3,b.vx);Aud.S.hit();const kz=z.hp<=0;if(b.pierce>0){b.pierce--;b.dmg*=.7;b.hit.add(z)}else dead=true;if(kz)S.killZ(z);if(dead)break}}
         if(!dead&&S.witch&&S.witch.st!=='dying'){const w=S.witch,bx=w.st==='charge'?52:38,top=w.st==='cry'?94:182;
-          if(b.x>w.x-bx&&b.x<w.x+bx&&b.y>GY-top&&b.y<GY){S.hitWitch(b.dmg*(w.st==='stun'?1.5:1)*(b.y<GY-top+36&&w.st!=='cry'?1.4:1),b.x,b.y);Aud.S.hit();dead=true}}
+          if(b.x>w.x-bx&&b.x<w.x+bx&&b.y>GY-top&&b.y<GY){const hd=b.y<GY-top+36&&w.st!=='cry';if(hd)S.headFx(b.x,b.y);S.hitWitch(b.dmg*(w.st==='stun'?1.5:1)*(hd?1.5:1),b.x,b.y);Aud.S.hit();dead=true}}
         if(!dead&&S.boss&&S.boss.st!=='dying'&&S.boss.st!=='enter'){const B=S.boss;
           if(b.x>B.x-120&&b.x<B.x+120&&b.y>B.y-390&&b.y<B.y-6){S.hitBoss(b.dmg*(b.y<B.y-300?1.5:1),b.x,b.y);Aud.S.hit();dead=true}}
         if(!dead&&(b.x<-40||b.x>W+40||b.y>GY+14||b.y<-60))dead=true;

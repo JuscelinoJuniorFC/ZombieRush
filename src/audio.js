@@ -124,6 +124,7 @@ const Aud=(()=>{
     witchRush(){if(!ctx)return;const t=now();nz(t,.9,{f:400,f2:2800,type:'bandpass',q:1.5,v:.3,a:.3,rev:.3});sample('scream',{v:.5,rate:1.9,rev:.3})},
     laugh(v){v=v||1;if(!ctx)return;const t=now();for(let i=0;i<5;i++){const f=520-i*28+R()*20;tone(t+i*.14,.12,{f:f,f2:f*.78,type:'sawtooth',v:.07*v,lp:1500,rev:.5,a:.01});tone(t+i*.14,.12,{f:f*1.5,f2:f*1.1,type:'square',v:.025*v,lp:2200,rev:.5,a:.01})}tone(t+.75,.5,{f:300,f2:190,type:'sawtooth',v:.06*v,lp:900,rev:.6,a:.05})},
     cough(){if(!ctx)return;const t=now();for(let i=0;i<4;i++){nz(t+i*.3,.18,{f:700,f2:300,type:'bandpass',q:1.2,v:.22,a:.02,rev:.3});tone(t+i*.3,.16,{f:150,f2:70,type:'sawtooth',v:.08,lp:600,rev:.3})}nz(t+1.25,.35,{f:300,f2:1200,type:'bandpass',q:1,v:.18,a:.2,rev:.3})},
+    head(){if(!ctx)return;const t=now();tone(t,.07,{f:1900,f2:2700,type:'sine',v:.07,rev:.15});tone(t+.012,.06,{f:3400,type:'triangle',v:.025,rev:.15})},
     splat(){if(!ctx)return;nz(now(),.2,{f:700,f2:150,type:'lowpass',v:.4,rev:.2})},
     boom(){if(!ctx)return;const t=now();tone(t,1.8,{f:60,f2:24,type:'sine',v:1,rev:.4});nz(t,1.6,{f:1400,f2:80,type:'lowpass',v:.7,rev:.5});sample('scream',{v:.4,rate:.4,rev:.7})},
     thunder(){if(!ctx)return;const t=now();nz(t,.15,{f:6000,type:'highpass',v:.5});nz(t+.1,3.5,{f:500,f2:60,type:'lowpass',v:.8,a:.2,rev:.8});tone(t+.1,3,{f:48,f2:30,type:'sine',v:.5})},
