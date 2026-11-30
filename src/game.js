@@ -23,7 +23,7 @@ const EXT=[10,3,15],WUP={laser:'MIRA LASER',sil:'SILENCIADOR',ext:'CARREGADOR ES
 const WUPD={laser:'Mira laser vermelha e tiros 40% mais precisos.',sil:'Atira 10% mais rápido e faz menos barulho.',ext:['+10 balas no pente da pistola.','+3 cartuchos no pente da espingarda.','+15 balas no pente da metralhadora.']};
 const AMMO=[12,6,25],RELT=[1.15,1.9,1.6];
 const DIFF=[
-  {n:'FÁCIL',hp:1.0,spd:1.0,cnt:1.0,iv:1.0,boss:1.1,start:6,heal:1,drop:1.0,atk:.95},
+  {n:'FÁCIL',hp:.8,spd:.92,cnt:.85,iv:1.12,boss:.95,start:7,heal:2,drop:1.25,atk:1.15},
   {n:'NORMAL',hp:1.3,spd:1.1,cnt:1.3,iv:.85,boss:1.6,start:5,heal:1,drop:.8,atk:.8},
   {n:'PESADELO',hp:1.75,spd:1.22,cnt:1.7,iv:.7,boss:2.3,start:4,heal:0,drop:.55,atk:.65}];
 const PX0=150,PX1=1225;
@@ -42,7 +42,7 @@ class Main extends Phaser.Scene{
   create(){
     const S=this;S.st='title';S.slow=1;S.t=0;S.paused=false;
     S.touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
-    S.keys=S.input.keyboard.addKeys('A,D,W,SPACE,LEFT,RIGHT,UP,J,Z,X,K,ONE,TWO,THREE,P,M,ENTER,E,C,R,F');
+    S.keys=S.input.keyboard.addKeys('A,D,W,S,SPACE,LEFT,RIGHT,UP,DOWN,J,Z,X,K,ONE,TWO,THREE,P,M,ENTER,E,C,R,F,ESC');
     S.input.addPointer(3);
     {const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),Rn=mk(77);x.translate(32,32);x.beginPath();
       for(let i=0;i<11;i++){const a=i/11*TAU,r=23+Rn()*9;i?x.lineTo(Math.cos(a)*r,Math.sin(a)*r):x.moveTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();
@@ -116,7 +116,7 @@ class Main extends Phaser.Scene{
     S.hud.push(S.ammoTxt,S.wTxt,S.wSlots,S.waveTxt,S.scoreTxt,S.bossBar,S.bossTxt,S.muteTxt);S.showHud(false);
     if(S.touch)S.mkTouch();
     S.input.on('pointermove',p=>{if(!S.touch)S.pl.mouseT=S.t});
-    S.input.on('pointerdown',p=>{Aud.unlock();if(S.st==='title'&&!S.cards)S.chooseDiff()});
+    S.input.on('pointerdown',p=>{Aud.unlock();if((S.st==='over'||S.st==='win')&&S.endReady)S.credits(true);else if(S.st==='credits'&&S.crT>.6)S.endCredits()});
     try{const fx=S.cameras.main.postFX;if(fx&&S.renderer.type===Phaser.WEBGL){
       S.fxBloom=fx.addBloom(0xffffff,1,1,.7,.35,4)}
       S.cameras.main.setPostPipeline(GradeFX);S.grade=S.cameras.main.getPostPipeline(GradeFX);if(Array.isArray(S.grade))S.grade=S.grade[0];}catch(e){console.log('postFX',e.message)}
@@ -193,35 +193,97 @@ class Main extends Phaser.Scene{
   shake(i,d){this.cameras.main.shake(d||160,i||.004)}
   /* ---------- título ---------- */
   title(){
-    const S=this;S.st='title';S.clearUi();
-    S.tImg=S.add.image(W/2,200,'blood_title').setDepth(450).setScale(.85);S.ui.push(S.tImg);
-    S.ui.push(S.T(W/2,370,'sobreviva às ondas. derrote o chefe. decida seu destino.',24,'#b6ae9a',{d:450}));
-    S.tStart=S.T(W/2,470,S.touch?'TOQUE PARA COMEÇAR':'CLIQUE OU APERTE ENTER PARA COMEÇAR',30,'#e8d8c0',{d:450,font:FONT_SERIF});S.ui.push(S.tStart);
-    S.tweens.add({targets:S.tStart,alpha:.25,duration:900,yoyo:true,repeat:-1});
-    S.ui.push(S.T(W/2,585,'A/D ou ←/→ mover   ·   W / ↑ / ESPAÇO pular   ·   J ou clique atirar (mouse mira)   ·   R recarregar   ·   1 2 3 trocar arma',17,'#8c8678',{d:450}));
-    S.ui.push(S.T(W/2,615,'P pausa   ·   M som   ·   F11 tela cheia / janela',17,'#8c8678',{d:450}));
+    const S=this;S.st='title';S.clearUi();S.showHud(false);
+    S.tImg=S.add.image(W/2,170,'blood_title').setDepth(450).setScale(.8);S.ui.push(S.tImg);
+    S.ui.push(S.T(W/2,322,'sobreviva às ondas. derrote os chefes. decida seu destino.',24,'#b6ae9a',{d:450}));
+    const items=[['NOVO JOGO',()=>S.chooseDiff()],['RECORDES',()=>S.records()],['CRÉDITOS',()=>S.credits(false)],['SAIR',()=>S.quit()]];
+    S.menu={i:0,items:[]};
+    items.forEach(([t,fn],i)=>{const y=410+i*62,tx=S.T(W/2,y,t,38,'#cfc4ad',{d:452,font:FONT_SERIF}).setInteractive();
+      const ar=S.T(W/2-150,y,'▶',26,'#e0483a',{d:452}).setAlpha(0);
+      tx.on('pointerover',()=>{S.menu.i=i;S.updMenu();Aud.S.ui()});tx.on('pointerdown',()=>{Aud.unlock();S.menuGo(i)});
+      S.menu.items.push({tx,ar,fn,t});S.ui.push(tx,ar)});
+    S.updMenu();
+    S.ui.push(S.T(W/2,H-62,'A/D ou ←/→ mover  ·  W/↑/ESPAÇO pular  ·  J ou clique atirar  ·  R recarregar  ·  1 2 3 armas  ·  P pausa  ·  M som  ·  F11 tela cheia',17,'#8c8678',{d:450}));
+    S.ui.push(S.T(W/2,H-34,'↑/↓ escolher   ·   ENTER confirmar',17,'#6e6a5e',{d:450}));
     S.darkTarget=.55;
+  }
+  updMenu(){const S=this;if(!S.menu)return;S.menu.items.forEach((m,i)=>{const on=i===S.menu.i;if(!m.tx.active)return;m.tx.setColor(on?'#fff3dc':'#9a917e').setScale(on?1.08:1);m.ar.setAlpha(on?1:0).setX(W/2-m.tx.width*(on?1.08:1)/2-34)})}
+  menuGo(i){const S=this;if(S.st!=='title'||S.cards||!S.menu)return;const m=S.menu.items[i];if(!m)return;Aud.S.pick();S.menu=null;m.fn()}
+  /* recordes salvos no navegador / executável */
+  getRecs(){try{const r=JSON.parse(localStorage.getItem('zr_recs')||'[]');return Array.isArray(r)?r:[]}catch(e){return[]}}
+  saveRec(alive){
+    const S=this;const r={score:S.cnt.score,wave:S.wave,kills:S.cnt.kills,diff:S.diff.n,alive:!!alive,time:Math.floor(S.gameT),date:new Date().toLocaleDateString('pt-BR')};
+    const L=S.getRecs();L.push(r);L.sort((a,b)=>b.score-a.score||b.wave-a.wave);const top=L.slice(0,10);
+    try{localStorage.setItem('zr_recs',JSON.stringify(top))}catch(e){}
+    return top.indexOf(r)===0&&r.score>0;
+  }
+  records(){
+    const S=this;S.st='records';S.clearUi();S.darkTarget=.75;
+    const bg=S.add.rectangle(W/2,H/2,W,H,0x000000,.62).setDepth(449);S.ui.push(bg);
+    S.ui.push(S.T(W/2,90,'RECORDES',64,'#efe6d2',{d:452,font:FONT_SERIF,st:8}));
+    const L=S.getRecs(),cols=[250,420,610,780,940,1080];
+    if(!L.length)S.ui.push(S.T(W/2,330,'Nenhum recorde ainda. Jogue uma partida!',28,'#a9a28e',{d:452}));
+    else{
+      ['#','PONTOS','ONDA','ABATES','DIFICULDADE','FINAL'].forEach((h,i)=>S.ui.push(S.T(cols[i],175,h,20,'#e0483a',{d:452})));
+      L.forEach((r,j)=>{const y=222+j*42,c=j===0?'#f0c060':'#d8cfb8';
+        [String(j+1),String(r.score),String(r.wave),String(r.kills),r.diff,r.alive?'ESCAPOU':'MORREU'].forEach((v,i)=>S.ui.push(S.T(cols[i],y,v,24,i===5?(r.alive?'#7fd08a':'#d06a5a'):c,{d:452})))});
+    }
+    S.backBtn();
+  }
+  backBtn(){
+    const S=this,b=S.T(W/2,H-60,'◀  VOLTAR  (ESC)',26,'#cfc4ad',{d:453,font:FONT_SERIF}).setInteractive();
+    b.on('pointerover',()=>b.setColor('#ffffff'));b.on('pointerout',()=>b.setColor('#cfc4ad'));b.on('pointerdown',()=>{Aud.S.ui();S.title()});S.ui.push(b);
+  }
+  credits(fromEnd){
+    const S=this;S.st='credits';S.clearUi();S.showHud(false);S.crT=0;S.crEnd=!!fromEnd;S.endReady=false;S.darkTarget=.8;
+    const bg=S.add.rectangle(W/2,H/2,W,H,0x000000,fromEnd?.86:.7).setDepth(449);S.ui.push(bg);
+    const lines=[['ZOMBIE RUSH','t'],['',''],['UM JOGO DE','h'],['Juscelino Junior',''],['João Vitor',''],['Joeberty Deicson',''],['Ismael Menezes',''],['',''],
+      ['DISCIPLINA','h'],['Introdução ao Desenvolvimento de Jogos',''],['',''],
+      ['PROGRAMAÇÃO, ARTE E SOM','h'],['Equipe Zombie Rush',''],['',''],
+      ['FEITO COM','h'],['Phaser 3  ·  WebGL',''],['Web Audio API',''],['Electron',''],['',''],
+      ['PERSONAGENS','h'],['Alex, o sobrevivente',''],['Andarilhos, corredores, tanques, puladores e cuspidores',''],['O Devorador  ·  A Chorona',''],['',''],['',''],
+      ['OBRIGADO POR JOGAR','t']];
+    const c=S.add.container(0,H+40).setDepth(452);S.ui.push(c);let y=0;
+    lines.forEach(([t,k])=>{if(!t){y+=34;return}const o=S.T(W/2,y,t,k==='t'?64:k==='h'?22:32,k==='h'?'#e0483a':'#efe6d2',{d:452,font:k==='h'?undefined:FONT_SERIF});c.add(o);y+=k==='t'?90:k==='h'?40:46});
+    S.crC=c;S.crH=y;
+    const sk=S.T(W-30,H-28,'ENTER / clique para pular',18,'#8c8678',{d:453,o:[1,.5]});S.ui.push(sk);
+  }
+  endCredits(){const S=this;if(S.st!=='credits')return;S.resetToMenu()}
+  resetToMenu(){
+    const S=this;S.resetRun();S.title();
+  }
+  quit(){
+    const S=this;
+    if(/electron/i.test(navigator.userAgent)){window.close();return}
+    S.st='records';S.clearUi();const bg=S.add.rectangle(W/2,H/2,W,H,0x000000,.6).setDepth(449);S.ui.push(bg);
+    S.ui.push(S.T(W/2,300,'Para sair, feche a aba do navegador.',34,'#efe6d2',{d:452,font:FONT_SERIF}));
+    S.ui.push(S.T(W/2,360,'Na versão para Windows, esta opção fecha o jogo.',22,'#a9a28e',{d:452}));S.backBtn();
   }
   clearUi(){this.ui.forEach(u=>{try{u.destroy()}catch(e){}});this.ui=[];this.cards=null}
   chooseDiff(){
     const S=this;S.st='title';S.clearUi();Aud.unlock();S.darkTarget=.6;
     S.showCards('ESCOLHA A DIFICULDADE','Muda a vida inicial, a quantidade e a força dos zumbis e a vida do chefe.',[
-      {t:'FÁCIL',d:'Vida 120%. Zumbis mais fracos e em menor número. Cura entre ondas.',k:1,accent:0x6fa070,fn:()=>S.startGame(0)},
+      {t:'FÁCIL',d:'Vida 140%. Zumbis mais fracos, mais lentos e em menor número. Mais cura e mais kits médicos.',k:1,accent:0x6fa070,fn:()=>S.startGame(0)},
       {t:'NORMAL',d:'Vida 100%. Zumbis resistentes e numerosos. Desafio justo.',k:2,accent:0xc89a3a,fn:()=>S.startGame(1)},
       {t:'PESADELO',d:'Vida 80%. Hordas enormes, zumbis rápidos e duros. Sem cura entre ondas.',k:3,accent:0xa02020,fn:()=>S.startGame(2)}]);
+    S.backBtn();
   }
   startGame(d){
-    const S=this;S.diff=DIFF[d===undefined?1:d];S.lv={};S.vk=0;if(S.st!=='title'&&S.st!=='over'&&S.st!=='win')return;Aud.unlock();
-    // reinicia o estado
+    const S=this;if(S.st!=='title'&&S.st!=='over'&&S.st!=='win')return;S.diff=DIFF[d===undefined?1:d];Aud.unlock();
+    S.resetRun();
+    S.cnt={kills:0,score:0};S.wave=0;S.darkPhase=false;S.gameT=0;S.darkTarget=.5;S.showHud(true);S.fog.setAlpha(.5);
+    Aud.stopMusic(.6);Aud.ambient();
+    S.nextWave();
+  }
+  resetRun(){
+    const S=this;S.lv={};S.vk=0;S.paused=false;S.tweens.resumeAll();
     S.clearUi();S.zs.forEach(z=>S.killZ(z,true));S.zs=[];S.bl.forEach(b=>b.im.destroy());S.bl=[];S.pk.forEach(p=>p.im.destroy());S.pk=[];S.shock.forEach(s=>s.im.destroy());S.shock=[];S.biles.forEach(s=>s.im.destroy());S.biles=[];S.globs.forEach(g=>g.im.destroy());S.globs=[];S.acids.forEach(a=>a.im.destroy());S.acids=[];S.clearClg();
     if(S.boss){S.boss.im.destroy();S.boss.sh.destroy();S.boss=null}
     if(S.heli){S.heli.forEach(o=>o.destroy());S.heli=null}S.hv=null;if(S.witch){S.witch.im.destroy();S.witch.sh.destroy();S.witch=null}S.wGlow.setAlpha(0);Aud.heliStop();Aud.alarm(false);S.alarmOn=false;S.rocks.forEach(r=>r.im.destroy());S.rocks=[];S.tankN=0;S.flkNext=3;S.flkEnd=0;S.zs.forEach(z=>{if(z.rockIm)z.rockIm.destroy()});
     Object.assign(S.pl,{x:420,y:GY,vx:0,vy:0,hp:S.diff.start,max:S.diff.start,inv:0,dir:1,w:0,own:[true,false,false],ammo:[12,6,25],mag:0,rel:0,relMul:1,pierce:0,vamp:0,fire:0,kick:0,dmg:1,rate:1,spd:1,invT:1,dead:false,hide:false,wu:[0,1,2].map(()=>({laser:false,sil:false,ext:false,rate:1,dmg:0})),dbl:false,landT:0});
     S.clearMap();S.barBroken=false;S.props[4].setTexture('barricade').setAngle(0).clearTint();S.side='R';
     S.plS.setAlpha(1).setAngle(0).setVisible(true);S.arm.setVisible(true);S.plSh.setVisible(true);S.slow=1;S.tweens.timeScale=1;S.time.timeScale=1;
-    S.cnt={kills:0,score:0};S.wave=0;S.darkPhase=false;S.gameT=0;S.darkTarget=.5;S.showHud(true);S.fog.setAlpha(.5);
-    Aud.stopMusic(.6);Aud.ambient();
-    S.nextWave();
+    if(S.darkPhase){S.darkPhase=false;S.setMood()}S.flashR.setAlpha(0);
   }
   /* ---------- ondas ---------- */
   nextWave(){
@@ -345,10 +407,10 @@ class Main extends Phaser.Scene{
     const b=S.T(W/2,330,'VOCÊ SAIU VIVO.',50,'#d9c9a0',{d:460,font:FONT_SERIF}).setAlpha(0);
     const c=S.T(W/2,420,'Enquanto a cidade queima lá embaixo, você respira de novo.',24,'#b5ad98',{d:460}).setAlpha(0);
     const d=S.T(W/2,500,`Ondas vencidas: 10    ·    Zumbis abatidos: ${S.cnt.kills}    ·    Pontos: ${S.cnt.score}    ·    Tempo: ${mm}:${ss}`,22,'#d8d0bc',{d:460}).setAlpha(0);
-    const e=S.T(W/2,600,S.touch?'TOQUE PARA JOGAR DE NOVO':'ENTER para jogar de novo',26,'#e8d8c0',{d:460}).setAlpha(0);
+    const nr=S.saveRec(true);S.endReady=false;S.time.delayedCall(1500,()=>{S.endReady=true});S.time.delayedCall(9000,()=>{if(S.st==='win')S.credits(true)});
+    const e=S.T(W/2,600,nr?'NOVO RECORDE!   ·   ENTER para os créditos':'ENTER para os créditos',26,nr?'#f0c060':'#e8d8c0',{d:460}).setAlpha(0);
     S.ui.push(a,b,c,d,e);S.tweens.add({targets:[a],alpha:1,duration:1400});S.tweens.add({targets:[b],alpha:1,duration:1400,delay:900});S.tweens.add({targets:[c,d],alpha:1,duration:1200,delay:2000});
     S.tweens.add({targets:e,alpha:1,duration:900,delay:3200,onComplete:()=>S.tweens.add({targets:e,alpha:.3,duration:900,yoyo:true,repeat:-1})});
-    S.input.once('pointerdown',()=>{if(S.st==='win'&&S.t>0)S.chooseDiff()});
   }
   /* ---------- continuar: mensagem de sangue ---------- */
   continueRun(){
@@ -486,9 +548,9 @@ class Main extends Phaser.Scene{
     const a=S.T(W/2,240,'VOCÊ MORREU',100,'#a41c1c',{d:460,font:FONT_SERIF,st:10}).setAlpha(0);
     const b=S.T(W/2,350,'Chegou até a onda '+S.wave+(dk>0?'  —  '+dk+' onda'+(dk>1?'s':'')+' além do chefe':''),28,'#cfc6b2',{d:460}).setAlpha(0);
     const c=S.T(W/2,410,'Zumbis abatidos: '+S.cnt.kills+'    ·    Pontos: '+S.cnt.score,24,'#a49d8a',{d:460}).setAlpha(0);
-    const e=S.T(W/2,540,S.touch?'TOQUE PARA TENTAR DE NOVO':'ENTER para tentar de novo',28,'#e8d8c0',{d:460}).setAlpha(0);
+    const nr=S.saveRec(false);S.endReady=false;S.time.delayedCall(1500,()=>{S.endReady=true});S.time.delayedCall(7000,()=>{if(S.st==='over')S.credits(true)});
+    const e=S.T(W/2,540,nr?'NOVO RECORDE!   ·   ENTER para os créditos':'ENTER para os créditos',28,nr?'#f0c060':'#e8d8c0',{d:460}).setAlpha(0);
     S.ui.push(blk,a,b,c,e);S.tweens.add({targets:[a,b,c,e],alpha:1,duration:1200,delay:700});
-    S.input.once('pointerdown',()=>{if(S.st==='over')S.chooseDiff()});
   }
   shoot(){
     const S=this,p=S.pl,w=WEAPONS[p.w],u=p.wu[p.w];
@@ -512,8 +574,16 @@ class Main extends Phaser.Scene{
     const S=this;let dt=Math.min(.05*(window.DTMAX||1),delta/1000);S.t+=dt;
     const K=S.keys,jd=k=>Phaser.Input.Keyboard.JustDown(k);
     if(jd(K.M)){const m=Aud.mute();S.muteTxt.setText(m?'M: som (MUDO)   P: pausa':'M: som   P: pausa')}
-    if(S.st==='title'&&!S.cards&&(jd(K.ENTER)||jd(K.SPACE))){S.chooseDiff()}
-    if((S.st==='over'||S.st==='win')&&jd(K.ENTER)){S.chooseDiff()}
+    if(S.st==='title'&&!S.cards&&S.menu){const n=S.menu.items.length;
+      if(jd(K.UP)||jd(K.W)){S.menu.i=(S.menu.i+n-1)%n;S.updMenu();Aud.S.ui()}
+      if(jd(K.DOWN)||jd(K.S)){S.menu.i=(S.menu.i+1)%n;S.updMenu();Aud.S.ui()}
+      if(jd(K.ENTER)||jd(K.SPACE))S.menuGo(S.menu.i)}
+    if(S.st==='title'&&S.cards&&!S.cards.confirm&&jd(K.ESC)){Aud.S.ui();S.title()}
+    if(S.st==='records'&&(jd(K.ESC)||jd(K.ENTER))){Aud.S.ui();S.title()}
+    if((S.st==='over'||S.st==='win')&&S.endReady&&(jd(K.ENTER)||jd(K.ESC)))S.credits(true);
+    if(S.st==='credits'){S.crT+=delta/1000;S.crC.y=H+40-S.crT*70;
+      if(S.crT>.6&&(jd(K.ENTER)||jd(K.ESC)||jd(K.SPACE)))S.endCredits();
+      else if(S.crC.y<-S.crH-40)S.endCredits()}
     if(S.cards){
       if(S.cards.ready){const cc=S.cards;cc.cards.forEach((c,i)=>{const k=String(c.k||(i+1)),code=({1:K.ONE,2:K.TWO,3:K.THREE,E:K.E,C:K.C})[k];if(code&&jd(code))S.pickCard(i)});if(cc.confirm&&S.cards===cc&&jd(K.ENTER))S.confirmCard()}
     }
@@ -705,7 +775,7 @@ class Main extends Phaser.Scene{
   }
   latch(z){
     const S=this,p=S.pl;
-    p.clg={mash:10,max:10,t:0,lau:.2};
+    const mx=S.diff===DIFF[0]?7:10;p.clg={mash:mx,max:mx,t:0,lau:.2};
     const sp=S.add.image(p.x,p.y-112,'clinger').setOrigin(.5,1).setDepth(100+p.y/10+2);
     const gas=S.add.image(p.x,p.y-170,'glowG').setScale(1.6).setAlpha(.6).setDepth(100+p.y/10+1.9).setBlendMode(Phaser.BlendModes.ADD);
     const tx=S.T(p.x,p.y-250,'APERTE [ESPAÇO]!',22,'#b8ff5a',{d:410});
