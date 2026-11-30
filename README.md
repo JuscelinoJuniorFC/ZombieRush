@@ -60,6 +60,8 @@ Algo muito maior que os outros sai da escuridão. **O Devorador** é uma massa d
 
 A cada poucos segundos ele também **cospe veneno** exatamente onde Alex está, deixando uma poça que queima por alguns instantes.
 
+![O Devorador cuspindo veneno](docs/img/chefe.jpg)
+
 Derrubar o Devorador não é só vencer um inimigo. É sobreviver a uma noite que parecia que não ia acabar.
 
 ### A decisão
@@ -99,13 +101,13 @@ Na onda 16 a rua fica em silêncio, e no meio do silêncio alguém **chora**. En
 
 ![A Chorona, chefe da onda 16](docs/img/chorona.jpg)
 
-![Ondas além da onda 10, na escuridão](docs/img/escuridao.jpg)
+![Ondas além da onda 10: barricada caída e zumbis dos dois lados](docs/img/escuridao.jpg)
 
 ---
 
 ## Personagens
 
-![Alex, os zumbis e o chefe](docs/img/personagens.jpg)
+![Alex, os zumbis e os chefes](docs/img/personagens.jpg)
 
 | Tipo | Aparece | Comportamento |
 |---|---|---|
@@ -162,6 +164,8 @@ Ao fim de cada onda há **25% de chance** de aparecer a tela **Melhorar arma**. 
 | Mira laser | Laser vermelho e tiros 40% mais precisos (a metralhadora já vem com laser) |
 | Silenciador | Atira 10% mais rápido, com tiro mais baixo e menos clarão |
 | Carregador estendido | Pistola +10, espingarda +3, metralhadora +15 |
+
+![Tela de melhorar arma](docs/img/melhorar-arma.jpg)
 
 Quando a arma escolhida já tem todas as peças, você decide entre **+10% de taxa de disparo** ou **+0,2 de dano** para ela.
 
